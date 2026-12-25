@@ -71,16 +71,16 @@ function render(){
 document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('#lng').textContent=ar?'English':'العربية'
 all('[data-t]').forEach(e=>e.innerHTML=tr(e.dataset.t))
 all('[data-arrow]').forEach(e=>e.innerHTML=arrow)
-document.title=tr('Abdul Aziz Al Saudi — Applied AI Engineer|عبد العزيز السعودي · مهندس ذكاء اصطناعي')
+document.title=tr('Abdul Aziz Atoshy — Applied AI Engineer|عبد العزيز عطوشي · مهندس ذكاء اصطناعي')
 $('#menu').setAttribute('aria-label',tr('Menu|القائمة'))
 $('.close').setAttribute('aria-label',tr('Close|إغلاق'))
-all('[data-img]').forEach(e=>e.alt=tr(({desk:'Abdul Aziz at work|عبد العزيز أثناء العمل',face:'Abdul Aziz Al Saudi|عبد العزيز السعودي',award:'Abdel Fattah Sabry Award ceremony|حفل تسلّم جائزة عبد الفتاح صبري'})[e.dataset.img]))
+all('[data-img]').forEach(e=>e.alt=tr(({desk:'Abdul Aziz Atoshy at work|عبد العزيز عطوشي أثناء العمل',face:'Abdul Aziz Atoshy|عبد العزيز عطوشي',award:'Abdel Fattah Sabry Award ceremony|حفل تسلّم جائزة عبد الفتاح صبري'})[e.dataset.img]))
 renderCases();showStep()
 $('#more').innerHTML=more.map(row).join('');$('#bioRows').innerHTML=about.map(row).join('')
 $('#certs').innerHTML=certs.map(([short,issuer,name,url],i)=>{let link=typeof url==='string',tag=link?'a':'button';return `<${tag} class="cert" ${link?`href="${url}" ${external}`:`data-key="${i}" aria-haspopup="dialog"`}><span class="seal">${short}</span><span><strong>${issuer}</strong><small>${ar?certNames[i]:name}</small></span>${arrow}</${tag}>`}).join('')
 all('.cert[data-key]').forEach(b=>b.onclick=()=>{let [,issuer,name,k]=certs[b.dataset.key];panel(issuer,`<h3 id="dtitle" style="margin:0 0 18px">${ar?certNames[b.dataset.key]:name}</h3><img src="${proof[k]}" alt="${issuer} · ${name}">`)})
 $('#articles').innerHTML=articles.map(([title,url,date])=>`<a class="article" href="${url}" ${external}><time>${fmtDate(date)}</time><span lang="ar" dir="rtl">${title}</span>${arrow}</a>`).join('')
-$('#books').innerHTML=books.map(([name,bg,kind],i)=>`<div class="book"><div class="jacket" lang="ar" style="--b:${bg}"><strong>${name}</strong>${jacket(i)}<small>${i?'عبد العزيز عطوشي':'عبد العزيز السعودي'}</small></div><p>${tr(kind)}</p></div>`).join('')
+$('#books').innerHTML=books.map(([name,bg,kind],i)=>`<div class="book"><div class="jacket" lang="ar" style="--b:${bg}"><strong>${name}</strong>${jacket(i)}<small>عبد العزيز عطوشي</small></div><p>${tr(kind)}</p></div>`).join('')
 if(!$('.stations').children.length){
   $('.stations').innerHTML=steps.map((s,i)=>`<li style="--i:${i}"><span class="micro"><b></b><span></span></span><strong></strong></li>`).join('')
 }
@@ -98,7 +98,7 @@ $('#lng').onclick=()=>changeView(switchLanguage)
 $('.close').onclick=()=>$('#dialog').close()
 $('#dialog').onclick=e=>{if(e.target===$('#dialog')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-$('#copy').onclick=async()=>{let adr=$('.email').textContent.trim();try{await navigator.clipboard.writeText(adr);$('#copy').textContent=tr('Copied ✓|تم النسخ ✓')}catch{let range=document.createRange();range.selectNodeContents($('.email'));let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('#copy').textContent=tr('Selected · Ctrl+C|اضغط Ctrl+C للنسخ')}setTimeout(()=>$('#copy').textContent=tr($('#copy').dataset.t),2800)}
+
 function setPhoto(e,url){e.onload=()=>{e.hidden=false;if(e.dataset.img==='award')$('#prize').setAttribute('hidden','')};e.onerror=()=>{e.hidden=true};e.src=url}
 all('[data-img]').forEach(e=>{const name=e.dataset.img;if(photos[name])setPhoto(e,photos[name]);else if(location.protocol==='file:'){let forms={desk:'1001293728.jpg',face:'1001199409.png',award:'1001189584.jpg'},src=forms[name];e.onload=()=>{e.hidden=false;if(name==='award')$('#prize').setAttribute('hidden','')};e.onerror=()=>{e.onerror=null;e.src=src.replace(/\.[a-z]+$/,'.webp')};e.src=src}})
 function scroll(){let y=window.scrollY;$('.track').style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';all('nav a').forEach(a=>{let r=$(a.getAttribute('href')).getBoundingClientRect();a.classList.toggle('on',r.top<=130&&r.bottom>130)})}
@@ -109,6 +109,7 @@ const moving=()=>!paused&&!reduce.matches
 
 function motionControl(){
   if(!moving()){
+    window.rebuild?.stop()
     running?.skipTransition()
     all('.waiting,.enter').forEach(el=>el.classList.remove('waiting','enter'))
     document.getAnimations?.().filter(a=>a.playState==='running').forEach(a=>a.cancel())
@@ -119,7 +120,7 @@ function motionControl(){
   pause.title=pause.getAttribute('aria-label')
   pause.innerHTML=moving()?'<svg viewBox="0 0 18 18"><path d="M6 3v12M12 3v12" stroke="currentColor" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 3l10 6-10 6Z" fill="currentColor"/></svg>'
 }
-pause.onclick=()=>{paused=!paused;motionControl()}
+pause.onclick=()=>{paused=!paused;motionControl();if(moving())window.rebuild?.start()}
 reduce.addEventListener('change',motionControl)
 
 function revealSections(){
@@ -167,12 +168,14 @@ function changeView(update,card){
 }
 
 function switchLanguage(){
-  const anchor=all('.workflow,.unit,.band,.extra,.shelf,.award,footer').reverse()
+  const anchor=all('.studio-shell,.unit,.band,.extra,.shelf,.award,footer').reverse()
     .find(el=>el.getBoundingClientRect().top<=100)
   const y=anchor?.getBoundingClientRect().top
+  window.rebuild?.stop()
   ar=!ar
   menu(false)
   render()
+  studioLabels()
   if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'})
   const u=new URL(location.href)
   u.searchParams.set('lang',ar?'ar':'en')
@@ -182,6 +185,7 @@ function switchLanguage(){
 
 
 render()
+setupStudio()
 revealSections()
 addEventListener('scroll',scroll,{passive:true});scroll()
 

@@ -1,0 +1,90 @@
+/* rebuild.css: static look of the cursors and selection boxes.
+   All motion lives in rebuild.js. Override --rb-z if a header must stay above. */
+.rb-layer {
+  --rb-ink: #172e2d;
+  --rb-paper: #faf7f0;
+  --rb-green: #08605c;
+  --rb-copper: #994326;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: var(--rb-z, 40);
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+  user-select: none;
+  direction: ltr;
+}
+
+.rb-layer * {
+  box-sizing: border-box;
+  margin: 0;
+  pointer-events: none;
+}
+
+.rb-green { --rb-color: var(--rb-green); }
+.rb-copper { --rb-color: var(--rb-copper); }
+.rb-ink { --rb-color: var(--rb-ink); }
+
+.rb-rig { position: absolute; }
+
+.rb-box,
+.rb-grips {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.rb-box { border: 2px dashed var(--rb-color); }
+
+.rb-grip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--rb-paper);
+  border: 2px solid var(--rb-color);
+}
+
+.rb-grip:nth-child(1) { top: -3px; left: -3px; }
+.rb-grip:nth-child(2) { top: -3px; right: -3px; }
+.rb-grip:nth-child(3) { bottom: -3px; left: -3px; }
+.rb-grip:nth-child(4) { bottom: -3px; right: -3px; }
+
+.rb-cursor {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 20px;
+  height: 30px;
+  opacity: 0;
+}
+
+.rb-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+
+.rb-cursor path {
+  fill: var(--rb-color);
+  stroke: var(--rb-paper);
+  stroke-width: 2;
+  stroke-linejoin: miter;
+  paint-order: stroke;
+}
+
+html.still .rb-layer { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-layer { display: none; }
+}
+
+@media print {
+  .rb-layer { display: none; }
+}
