@@ -280,4 +280,4 @@ window.portfolioData = {
     "21": "assets/nasa.jpg"
   }
 };
-window.portfolioPhotos = {"face":"assets/face.webp","award":"assets/award.webp","desk":"assets/desk.webp"};
+window.portfolioPhotos = {"face":"assets/face.webp","award":"assets/award.webp?v=3","desk":"assets/desk.webp"};

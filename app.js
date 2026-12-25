@@ -1,5 +1,5 @@
 'use strict'
-const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),{cases,steps,certs,articles,about,books,more,proof}=window.portfolioData,photos=window.portfolioPhotos, {cover,orbit}=visual()
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),{cases,steps,certs,articles,about,books,more,proof}=window.portfolioData,photos=window.portfolioPhotos, {cover}=visual()
 const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>',external=' target="_blank" rel="noopener noreferrer"'
 const arTitles=['ConstructFlow','دياكوتش','SAMOO','دليل إضافات AEPG','بكّار','مراجعة طلبات التوظيف']
 const certNames=["بناء تطبيقات النماذج اللغوية الكبيرة وهندسة التعليمات","الذكاء الاصطناعي · ١٢٠ ساعة تدريبية","إتمام دورة الذكاء الاصطناعي HCIA-AI V3.5","صياغة التعليمات لنموذج ChatGPT","أساسيات الذكاء الاصطناعي للعمل","مشاركة في تحدّي ناسا لتطبيقات الفضاء","أساسيات الحوسبة السحابية · التقييم الختامي","الذكاء الاصطناعي للجميع، من الأساسيات إلى التطبيق","مدخل إلى الذكاء الاصطناعي وتعلّم الآلة ومبادئ الحوسبة الكمّية","أساسيات البرمجة بلغة بايثون"]
@@ -22,33 +22,7 @@ else if(i===4){art=repeat(16,j=>`<g transform="translate(300 144) rotate(${j*22.
 else art=repeat(4,j=>`<g transform="translate(${220+j*55} ${145+(j%2?16:-16)}) rotate(${j*8-15})"><rect x="-59" y="-80" width="118" height="160" rx="7" stroke="currentColor" fill="${j===3?fg:bg}"/>${path("M-38 -16H38M-38 2H23M-38 20H36M-38 38H10",`style="stroke-width:4;color:${j===3?bg:fg}"`)}${circle(-24,-45,12,'fill="#e97451"')}</g>`)
 return `<div class="cover" style="--bg:${bg};--fg:${fg}"><svg viewBox="0 0 600 288" fill="currentColor" aria-hidden="true"><defs><pattern id="dots${i}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".85" fill="${fg}" opacity=".27"/></pattern></defs><rect width="600" height="288" fill="url(#dots${i})"/>${art}</svg></div>`
 }
-function orbit(){
-let cn=$('#orb'),c=cn.getContext('2d'),u=0,v=0,raf=0,t=.84,started=0,visible=true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,play=!reduce
-function size(){let w=Math.round(cn.clientWidth*Math.min(devicePixelRatio||1,2));if(w>0){cn.width=cn.height=w;c.setTransform(w/580,0,0,w/580,0,0);draw()}}
-let tau=Math.PI*2
-function draw(){
-c.clearRect(0,0,580,580);c.save();c.translate(290,273)
-function ring(x,y,r,color,fill=0){c.beginPath();c.arc(x,y,r,0,tau);if(fill){c.fillStyle=color;c.fill()}else{c.strokeStyle=color;c.stroke()}}
-c.lineWidth=.8;ring(0,0,245,'#16635336');ring(0,0,221,'#1663531e')
-for(let i=0;i<120;i++){c.rotate(tau/120);c.beginPath();c.moveTo(0,240);c.lineTo(0,i%10?245:251);c.strokeStyle=i%10?'#45756560':'#28554b';c.stroke()}
-c.rotate(-.5);let sx=Math.sin(.94+.24*Math.cos(t)+v),cx=Math.cos(.94+.24*Math.cos(t)+v)
-function dot(a,b){
-let r=61+12*Math.sin(3*a+1.2*t),R=140+20*Math.sin(2*a+t)+r*Math.cos(b),x=R*Math.cos(a),y=R*Math.sin(a),z=r*Math.sin(b)+46*Math.sin(a*3+t+u)
-return [x,y*cx-z*sx,y*sx+z*cx]}
-for(let j=0;j<100;j++){let b=j*tau/100+.18*t;c.beginPath()
-for(let i=0;i<=165;i++){let a=i*tau/165,[x,y]=dot(a,b+2*a+.5*Math.sin(3*a+t));i?c.lineTo(x,y):c.moveTo(x,y)}
-c.strokeStyle=j%25===0?'#9943269c':`rgba(2,83,73,${.25+.3*(.5+.5*Math.sin(b+.3))})`;c.lineWidth=j%25?1:1.55;c.stroke()}
-for(let k=0;k<4;k++){let [x,y]=dot(.29*t+k*1.63,k+1);ring(x,y,7.5,'#fffaf0',1);ring(x,y,5.1,'#b54c29',1);ring(x,y,11,'#aa492b88')}
-c.restore()}
-function frame(ms){if(!play||!visible)return;if(ms-started>42){t+=Math.min(80,ms-started)*.00038;started=ms;draw()}raf=requestAnimationFrame(frame)}
-function reset(){cancelAnimationFrame(raf);document.body.classList.toggle('still',!play);$('#pause').textContent=play?tr('Ⅱ Pause|Ⅱ أوقف الحركة'):tr('▷ Play|▷ شغّل الحركة');if(play&&visible)raf=requestAnimationFrame(frame)}
-cn.onpointermove=e=>{if(!play)return;let b=cn.getBoundingClientRect();u=((e.clientX-b.left)/b.width-.5)*.8;v=((e.clientY-b.top)/b.height-.5)*.5}
-$('#pause').onclick=()=>{play=!play;reset()}
-if(window.ResizeObserver)new ResizeObserver(size).observe(cn)
-if(window.IntersectionObserver)new IntersectionObserver(([en])=>{visible=en.isIntersecting;reset()}).observe(cn)
-size();reset();return reset
-}
-return {cover,orbit}
+return {cover}
 }
 
 function tabs(target,labels,active,cb){
@@ -58,7 +32,7 @@ Array.from(el.children).forEach((btn,j)=>{btn.textContent=tr(labels[j]);btn.setA
 }
 function renderCases(){
 tabs('#filters',['All|الكل','Products|منتجات','Research|أبحاث','Automation|أتمتة'],filter,n=>{filter=n;renderCases()})
-$('#cards').innerHTML=cases.map((cs,i)=>filter&&[1,1,2,3,1,3][i]!==filter?'':`<button class="case" data-id="${i}" aria-haspopup="dialog">${cover(i)}<div class="flex"><div><span class="micro">${tr(cs[3])}</span><h3 dir="auto" style="text-align:${ar?'right':'left'}">${ar?arTitles[i]:cs[0]}</h3></div><span class="go">${arrow}</span></div><p>${tr(cs[4])}</p></button>`).join('')
+$('#cards').innerHTML=cases.map((cs,i)=>filter&&[1,1,2,3,1,3][i]!==filter?'':`<button class="case" data-id="${i}" aria-haspopup="dialog">${cover(i)}<span class="case-status">${tr(cs[10])}</span><div class="flex"><div><span class="micro">${tr(cs[3])}</span><h3 dir="auto" style="text-align:${ar?'right':'left'}">${ar?arTitles[i]:cs[0]}</h3></div><span class="go">${arrow}</span></div><p>${tr(cs[4])}</p><span class="stackline" dir="ltr">${cs[2]}</span></button>`).join('')
 all('.case').forEach(x=>x.onclick=()=>openCase(+x.dataset.id))
 }
 function panel(title,body){$('#dtag').textContent=title;$('#detail').innerHTML=body;$('#dialog').showModal();$('#dialog').scrollTop=0}
@@ -66,6 +40,8 @@ function openCase(i){
 let [title,role,tools,category,need,build,outcome,...rest]=cases[i]
 let body=`<h2 id="dtitle">${ar?arTitles[i]:title}</h2><p>${tr(role)} · ${tr(rest[3])}</p><div class="flow">${rest.slice(0,3).map(a=>`<span>${tr(a)}</span>`).join(`<i>${ar?'←':'→'}</i>`)}</div><div class="micro" dir="ltr">${tools}</div>`
 body+=['The problem|السؤال','My contribution|ما الذي عملتُ عليه؟','The decision|ما الذي يهمّ المستخدم؟'].map((h,j)=>`<h3>${ar&&j===2?['متى نبحث بالمعنى؟','ما الذي اختبرناه؟','كيف نقيس النجاح؟','كيف استفاد الفريق؟','ماذا يجرّب الطفل؟','كيف يراجع المسؤول النتيجة؟'][i]:tr(h)}</h3><p>${tr([need,build,outcome][j])}</p>`).join('')
+if(i===0)body+='<h3>'+tr('Inside the demo|كيف تعمل التجربة؟')+'</h3><p>'+tr('The demo counts shared words and breaks ties by tender ID. Hybrid mode adds a bonus for a hand-labelled match to the requested product and task. An exact ID takes priority. This small simulation runs in your browser. ConstructFlow uses embeddings for the semantic part.|تعدّ التجربة الكلمات المشتركة، وعند التساوي ترتّب النتائج برقم المناقصة. في البحث الهجين، نعطي أولوية إضافية لإعلان صنّفناه يدويًا على أنه يطابق المنتج ونوع العمل المطلوبين. ولرقم المناقصة المطابق الأولوية دائمًا. هذه محاكاة مبسطة، أما في تطبيق ConstructFlow فنقارن المعاني باستخدام التمثيلات العددية للنصوص.')+'</p>'
+if(i===0)body+='<section class="note"><h3>'+tr("How I’d evaluate a rollout|كيف نختبر جدوى البحث الهجين؟")+'</h3><p>'+tr("Ask estimators to label relevant tenders for past searches. Compare how many turn up in the first ten results and how long it takes to verify a match. Test reference numbers separately and monitor slow queries.|نطلب من فريق العطاءات تحديد المناقصات المناسبة لعيّنة من عمليات البحث السابقة. ثم نقيس نسبة ما ظهر منها في أول عشر نتائج، والوقت الذي استغرقه الفريق للتحقّق من كل فرصة. ونختبر البحث برقم المناقصة على حدة.")+'</p></section>'
 if(i===2)body+=`<section class="note"><h3>${tr("Try a routing policy|قارن بين طريقتين لإعداد الدرس")}</h3><p>${tr('Illustrative cost units for three steps. These are examples, not experimental results.|اختر طريقة لترى كيف تتغيّر تكلفة الدرس. الأرقام افتراضية لشرح الفكرة، والبحث ما زال جاريًا.')}</p><div class="tabs" id="trial"></div><div id="res" aria-live="polite"></div></section>`
 panel(tr(category),body)
 if(i===2)trial(0)
@@ -110,6 +86,110 @@ function setPhoto(e,url){e.onload=()=>{e.hidden=false;if(e.dataset.img==='award'
 all('[data-img]').forEach(e=>{const name=e.dataset.img;if(photos[name])setPhoto(e,photos[name]);else if(location.protocol==='file:'){let forms={desk:'1001293728.jpg',face:'1001199409.png',award:'1001189584.jpg'},src=forms[name];e.onload=()=>{e.hidden=false;if(name==='award')$('#prize').setAttribute('hidden','')};e.onerror=()=>{e.onerror=null;e.src=src.replace(/\.[a-z]+$/,'.webp')};e.src=src}})
 function scroll(){let y=window.scrollY;$('.track').style.width=Math.min(100,y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';all('nav a').forEach(a=>{let r=$(a.getAttribute('href')).getBoundingClientRect();a.classList.toggle('on',r.top<=130&&r.bottom>130)})}
 render()
-reset=orbit()
+reset=retrievalLab();reset()
 addEventListener('scroll',scroll,{passive:true});scroll()
 if('IntersectionObserver' in window){let io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('reveal');io.unobserve(x.target)}}));all('.heading,.shelf,.award').forEach(e=>io.observe(e))}
+
+// This small, fully local example models intent with hand-labelled topics.
+function retrievalLab() {
+  const items = [
+    ['TN-081','Fire door inspections|فحص أبواب الحريق','inspect'],
+    ['TN-104','Supply of FD60 doorsets|توريد أطقم أبواب FD60','supply'],
+    ['TN-126','Fire alarm supply|توريد أجهزة إنذار الحريق','alarm']
+  ]
+  const queries = ['Fire door supply|توريد أبواب الحريق','TN-104']
+  let example = 0, hybrid = true
+  const pick = $('#query'), radios = all('input[name=ranking]'), list = $('#ranking')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const ribbon = setupRibbon(motion)
+  const words = str=>str.toLowerCase().trim().split(/\s+/)
+  function rank(useTopic) {
+    const query = tr(queries[example])
+    const tokens = words(query)
+    return items.map(([id,name,topic])=>{
+      const exact = query===id
+      const hits = words(tr(name)).filter(w=>tokens.includes(w)).length
+      const boost = useTopic && example===0 && topic==='supply' ? 3 : 0
+      return {id,title:tr(name),score:exact?10:hits+boost}
+    }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))
+  }
+  function update(animate=false) {
+    const boxes = new Map(Array.from(list.children,li=>[li.dataset.key,li.getBoundingClientRect().top]))
+    const rows = rank(hybrid)
+    list.innerHTML = rows.map(({id,title},i)=>
+      '<li data-key="'+id+'"><small>'+fmt(i+1)+'</small><span>'+title.replace('FD60','<bdi dir="ltr">FD60</bdi>')+'</span><bdi dir="ltr">'+id+'</bdi></li>').join('')
+    if(animate && !document.body.classList.contains('still') && !motion.matches && list.animate) {
+      for(const li of list.children){
+        const dy=boxes.get(li.dataset.key)-li.getBoundingClientRect().top
+        if(dy) li.animate([{transform:'translateY('+dy+'px)',opacity:.45},{transform:'translateY(0)',opacity:1}],{duration:470,easing:'cubic-bezier(.22,.78,.22,1)'})
+      }
+    }
+    const note = example
+      ? 'An exact ID wins in both modes. No semantic lookup needed.|عند البحث برقم المناقصة، تتصدّر النتيجة المطابقة في الحالتين.'
+      : hybrid
+      ? 'The supply contract ranks first because we tagged FD60 as a fire door.|تصدّرت مناقصة التوريد لأننا صنّفنا أبواب FD60 ضمن أبواب الحريق.'
+      : 'An inspection ranks first on matching words. The buyer needs a supplier.|تصدّر إعلان الفحص لتشابه الكلمات، مع أن المطلوب توريد الأبواب.'
+    $('#explain').textContent = tr(note)
+    $('#announce').textContent = tr('First result|النتيجة الأولى')+' — '+rows[0].title+' '+rows[0].id+'. '+tr(note)
+    ribbon(hybrid && !example)
+  }
+  pick.onchange=()=>{example=pick.selectedIndex;pick.dir=example?"ltr":ar?"rtl":"ltr";update(true)}
+  radios.forEach((el,i)=>el.onchange=()=>{hybrid=i===1;update(true)})
+  return ()=>{
+    pick.options[0].textContent=tr(queries[0])
+    pick.selectedIndex=example
+    pick.dir=example?'ltr':ar?'rtl':'ltr'
+    radios[+hybrid].checked=true
+    update()
+  }
+}
+
+function setupRibbon(motion){
+  const canvas=$('#weave'), g=canvas.getContext('2d'), pause=$('#pause')
+  let visible=true, active=!motion.matches, rich=true, raf=0, last=0, time=0, blend=1
+  const tau=2*Math.PI
+  function draw(){
+    if(!g)return
+    g.clearRect(0,0,600,134)
+    for(let j=0;j<62;j++){
+      const z=j/61, k=z-.5
+      g.beginPath()
+      for(let x=0;x<=600;x+=3){
+        const p=x/600, env=Math.sin(Math.PI*p)
+        const wave= Math.sin(2.55*tau*p+2.6*k+time)*31 + Math.cos(4.3*tau*p-2.3*k-time*.7)*9
+        const shift=38*k*Math.cos(tau*p*1.8-time*.46)
+        const y=67 + env*(wave*(.34+.66*blend)+shift) + k*(1-env)*58
+        if(x)g.lineTo(x,y);else g.moveTo(x,y)
+      }
+      g.lineWidth=j%15===0?1.55:.76
+      g.strokeStyle=j%15===0?'rgba(255,181,130,.92)':'rgba('+(112+Math.round(85*z))+',239,211,'+(.29+.45*z)+')'
+      g.stroke()
+    }
+  }
+  function tick(now){
+    if(!active||!visible||!g)return
+    if(now-last>=39){
+      time+=Math.min(75,now-last)*.0008
+      blend+=((rich?1:0)-blend)*.15
+      last=now;draw()
+    }
+    raf=requestAnimationFrame(tick)
+  }
+  function sync(){
+    cancelAnimationFrame(raf)
+    document.body.classList.toggle('still',!active)
+    pause.setAttribute('aria-label',active?tr('Pause animation|إيقاف الحركة'):tr('Play animation|تشغيل الحركة'))
+    pause.title=pause.getAttribute('aria-label')
+    pause.innerHTML=active?'<svg viewBox="0 0 18 18"><path d="M6 3v12M12 3v12" stroke="currentColor" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 3l10 6-10 6Z" fill="currentColor"/></svg>'
+    if(!active)blend=rich?1:0
+    draw()
+    if(active&&visible)raf=requestAnimationFrame(tick)
+  }
+  pause.onclick=()=>{active=!active;sync()}
+  motion.addEventListener('change',()=>{active=!motion.matches;sync()})
+  if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
+  if(g)g.setTransform(2,0,0,2,0,0)
+  return flag=>{rich=flag;sync()}
+}
+
+$('#explain-link').onclick=()=>openCase(0)

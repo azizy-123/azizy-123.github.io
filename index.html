@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf8f1"><meta name="description" content="Abdul Aziz Al Saudi, applied AI engineer in Cairo. Selected software, research on agent orchestration, teaching and Arabic writing.">
+<meta name="theme-color" content="#faf7f0"><meta name="description" content="Abdul Aziz Al Saudi, applied AI engineer in Cairo. Selected software, research on agent orchestration, teaching and Arabic writing.">
 <title>Abdul Aziz Al Saudi — Applied AI Engineer</title>
-<link rel="stylesheet" href="styles.css"></head>
+<link rel="canonical" href="https://abdulazizatoshy.tech/">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<meta property="og:title" content="Abdul Aziz Al Saudi — Applied AI Engineer">
+<meta property="og:description" content="A hands-on look at hybrid search, AI engineering and applied research.">
+<meta property="og:image" content="https://abdulazizatoshy.tech/assets/desk.webp">
+<meta property="og:url" content="https://abdulazizatoshy.tech/">
+<link rel="stylesheet" href="styles.css?v=3"></head>
 <body>
+<a class="skip" href="#top" data-t="Skip to content|انتقل إلى المحتوى"></a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#top"><svg viewBox="0 0 44 38" class="logo" aria-hidden="true"><path fill="currentColor" d="M1 34 16 3h7L8 34zm11 0 14-30 17 30h-8l-9-17-7 17z"/><path fill="#a34527" d="M25 27h5l3 7H22z"/></svg><span data-t="Abdul Aziz|عبد العزيز"></span></a>
 <nav class="links" id="links"><a href="#work" data-t="Work|أعمالي"></a><a href="#method" data-t="Approach|كيف أعمل"></a><a href="#about" data-t="About|نبذة عني"></a><a href="#writing" data-t="Writing|كتاباتي"></a><a href="#contact" class="mobilelink" data-t="Contact|تواصل معي"></a></nav>
@@ -13,12 +20,32 @@
 <main id="top">
 <div class="wrap">
 <div class="hero">
-<div class="intro reveal"><div class="identity"><span class="avatar"><img data-img="face" alt="Abdul Aziz Al Saudi" class="profilePic" hidden></span><div class="micro crumb" data-t="Applied AI Engineer|مهندس ذكاء اصطناعي"></div></div>
-<h1 data-t="Abdul Aziz<em>Al Saudi</em>|عبد العزيز<em>السعودي</em>"></h1>
-<p data-t="I build AI systems with the people who use them, from tender search for sales teams to WhatsApp follow-up tools for clinicians.|أطوّر أدوات تساعد فرق المبيعات في العثور على مناقصات تناسبها، وتُيسّر على الأطباء متابعة مرضاهم. وأعلّم الأطفال كيف يتعلّم الحاسوب من الأمثلة."></p>
-<div class="cluster cta"><a class="pill" href="#work"><span data-t="Explore my work|تصفّح مشاريعي"></span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a><a class="more" href="#about" data-t="About me|تعرّف عليّ"></a></div>
-</div>
-<figure class="art"><canvas id="orb" width="580" height="580" aria-hidden="true"></canvas><figcaption class="artcap micro"><span data-t="Fig. 01 / Signal paths|مسارات البيانات"></span><button id="pause"></button></figcaption></figure>
+  <div class="intro reveal">
+    <div class="identity"><span class="avatar"><img data-img="face" width="62" height="62" alt="Abdul Aziz Al Saudi" class="profilePic" hidden></span><div class="micro crumb" data-t="Applied AI Engineer|مهندس ذكاء اصطناعي تطبيقي"></div></div>
+    <h1 data-t="Abdul Aziz <em>Al Saudi</em>|عبد العزيز <em>السعودي</em>">Abdul Aziz <em>Al Saudi</em></h1>
+    <p class="lead" data-t="I build AI tools with the teams who use them.|أبني حلول الذكاء الاصطناعي مع الفِرق التي تستخدمها."></p>
+    <p data-t="My work helps sales teams find tenders they might miss and gives clinicians a way to follow up between visits.|أساعد فرق المبيعات على اكتشاف مناقصات قد تفوتها، وأطوّر مع الأطباء أدوات لمتابعة مرضاهم بين الزيارات."></p>
+    <div class="cluster cta"><a class="pill" href="#work"><span data-t="Explore my work|تصفّح مشاريعي"></span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a><a class="more" href="#contact" data-t="Discuss a project|لنناقش مشروعك"></a></div>
+  </div>
+  <section class="lab" aria-labelledby="demo-heading">
+    <div class="lab-header"><h2 id="demo-heading" data-t="Tender search|البحث في المناقصات"></h2><button id="pause" type="button"></button></div>
+    <canvas id="weave" aria-hidden="true" width="1200" height="268"></canvas>
+    <div class="console">
+      <label for="query" class="searchbar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span class="sr" data-t="Choose a sample search|اختر مثالًا للبحث"></span>
+        <select id="query"><option>Fire door supply</option><option dir="ltr">TN-104</option></select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <fieldset class="modes"><legend class="sr" data-t="Search mode|طريقة البحث"></legend>
+        <label><input type="radio" name="ranking" value="key"><span data-t="Keywords|بالكلمات"></span></label>
+        <label><input type="radio" name="ranking" value="hybrid" checked><span data-t="Hybrid search|بالكلمات والمعنى"></span></label>
+      </fieldset>
+      <ol id="ranking"></ol>
+      <p id="explain"></p>
+      <span class="sr" id="announce" role="status" aria-atomic="true"></span>
+      <div class="lab-meta"><span data-t="Local demo · Fictional tenders|محاكاة محلية بمناقصات افتراضية"></span><button id="explain-link" aria-haspopup="dialog" data-t="How it works|كيف يعمل البحث؟"></button></div>
+    </div>
+  </section>
 </div>
 <div class="index micro"><span class="city"><i class="dot"></i><span data-t="Cairo, Egypt|القاهرة، مصر"></span></span><div class="cluster"><a href="https://github.com/azizy-123" target="_blank" rel="noopener noreferrer">GitHub <i data-arrow></i></a><a href="https://www.linkedin.com/in/abdul-aziz-abdullah-al-saudi/" target="_blank" rel="noopener noreferrer">LinkedIn <i data-arrow></i></a></div></div>
 <section id="work" class="unit"><div class="heading"><div><div class="micro crumb" data-t="01 / Projects & research|٠١  ·  من أعمالي"></div><h2 data-t="Selected work|مشاريع وبحوث"></h2></div><div class="tabs" id="filters"></div></div>
@@ -38,11 +65,11 @@
 <div class="award"><img data-img="award" hidden alt="جائزة عبد الفتاح صبري"><svg id="prize" viewBox="0 0 80 90" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 51 14 84 34 73 40 61 48 75 67 84 57 51"/><circle cx="40" cy="34" r="29"/><circle cx="40" cy="34" r="23"/><path d="m40 19 4 10 11 2-8 7 2 11-9-6-10 6 2-11-8-7 11-2Z"/></svg><div><div class="micro" data-t="Literary recognition|تكريم أدبي"></div><h3 data-t="Abdel Fattah Sabry Award|جائزة عبد الفتاح صبري"></h3><p data-t="I write fiction as عبد العزيز عطوشي. My short story collection «شروخ في جدران الطين» received a special prize in the Abdel Fattah Sabry competition.|أنشر أعمالي الأدبية باسم «عبد العزيز عطوشي». ونلتُ عن مجموعتي القصصية «شروخ في جدران الطين» جائزةً استثنائية ضمن مسابقة عبد الفتاح صبري."></p></div></div>
 </section>
 <footer id="contact"><span class="micro crumb" data-t="05 / Contact|٠٥  ·  للتواصل"></span><h2 data-t="Let’s talk.|هل لديك مشروع؟"></h2>
-<div class="cluster"><a class="email more" href="mailto:abdulazizabdullahalsaudi@gmail.com" dir="ltr">abdulazizabdullahalsaudi@gmail.com <i data-arrow></i></a><button class="pill out small" id="copy" data-t="Copy email|انسخ عنوان البريد"></button></div>
+<p class="invite" data-t="Tell me which task slows your team down and what a better result would look like.|حدّثني عن مهمة تستهلك وقت فريقك، وما الذي تتمنى تغييره فيها."></p><div class="cluster"><a class="email more" href="mailto:abdulazizabdullahalsaudi@gmail.com" dir="ltr">abdulazizabdullahalsaudi@gmail.com <i data-arrow></i></a><button class="pill out small" id="copy" data-t="Copy email|انسخ عنوان البريد"></button></div>
 <div class="flex foot"><span data-t="© 2026 Abdul Aziz Al Saudi|© ٢٠٢٦ عبد العزيز السعودي"></span><a href="#top" data-t="Back to top ↑|إلى أول الصفحة ↑"></a></div>
 </footer></div></main>
 <dialog id="dialog" aria-labelledby="dtitle"><div class="flex"><span class="micro" id="dtag"></span><button class="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
 <noscript>Abdul Aziz Al Saudi — Applied AI Engineer · Cairo, Egypt. Please enable JavaScript to browse the interactive portfolio.</noscript>
-<script src="content.js"></script>
-<script src="app.js"></script>
+<script src="content.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body></html>
