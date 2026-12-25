@@ -136,6 +136,8 @@ function revealSections(){
     }
   })
   all('.unit,.band,footer,.shelf').forEach(el=>{
+    // Keep already painted content visible on engines without render blocking.
+    if(!('blocking' in HTMLScriptElement.prototype)&&el.getBoundingClientRect().top<innerHeight)return
     if(moving())el.classList.add('waiting')
     observer.observe(el)
   })
