@@ -5,7 +5,7 @@ const arTitles=['ConstructFlow','دياكوتش','SAMOO','دليل إضافات 
 const certNames=["بناء تطبيقات النماذج اللغوية الكبيرة وهندسة التعليمات","الذكاء الاصطناعي · ١٢٠ ساعة تدريبية","إتمام دورة الذكاء الاصطناعي HCIA-AI V3.5","صياغة التعليمات لنموذج ChatGPT","أساسيات الذكاء الاصطناعي للعمل","مشاركة في تحدّي ناسا لتطبيقات الفضاء","أساسيات الحوسبة السحابية · التقييم الختامي","الذكاء الاصطناعي للجميع، من الأساسيات إلى التطبيق","مدخل إلى الذكاء الاصطناعي وتعلّم الآلة ومبادئ الحوسبة الكمّية","أساسيات البرمجة بلغة بايثون"]
 const fmt=n=>ar?Number(n).toLocaleString('ar-EG'):n
 const fmtDate=date=>ar?new Intl.DateTimeFormat('ar-EG',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(date+' 00:00:00 UTC')):date
-let ar=location.hash==='#ar'||new URLSearchParams(location.search).get("lang")==="ar",filter=0,step=0,reset
+let ar=location.hash==='#ar'||new URLSearchParams(location.search).get("lang")==="ar",filter=0,step=0
 const tr=x=>ar?(x.split('|')[1]||x.split('|')[0]).replaceAll('C++','⁦C++⁩'):x.split('|')[0]
 const row=([name,detail,link])=>'<div class="row"><b>'+(link?'<a href="'+link+'" '+external+'>'+tr(name)+arrow+'</a>':tr(name))+'</b><p>'+tr(detail)+'</p></div>'
 
@@ -33,17 +33,23 @@ Array.from(el.children).forEach((btn,j)=>{btn.textContent=tr(labels[j]);btn.setA
 function renderCases(){
 tabs('#filters',['All|الكل','Products|منتجات','Research|أبحاث','Automation|أتمتة'],filter,n=>{filter=n;renderCases()})
 $('#cards').innerHTML=cases.map((cs,i)=>filter&&[1,1,2,3,1,3][i]!==filter?'':`<button class="case" data-id="${i}" aria-haspopup="dialog">${cover(i)}<span class="case-status">${tr(cs[10])}</span><div class="flex"><div><span class="micro">${tr(cs[3])}</span><h3 dir="auto" style="text-align:${ar?'right':'left'}">${ar?arTitles[i]:cs[0]}</h3></div><span class="go">${arrow}</span></div><p>${tr(cs[4])}</p><span class="stackline" dir="ltr">${cs[2]}</span></button>`).join('')
-all('.case').forEach(x=>x.onclick=()=>openCase(+x.dataset.id))
+all('.case').forEach(x=>x.onclick=()=>changeView(()=>openCase(+x.dataset.id),x))
 }
 function panel(title,body){$('#dtag').textContent=title;$('#detail').innerHTML=body;$('#dialog').showModal();$('#dialog').scrollTop=0}
 function openCase(i){
 let [title,role,tools,category,need,build,outcome,...rest]=cases[i]
 let body=`<h2 id="dtitle">${ar?arTitles[i]:title}</h2><p>${tr(role)} · ${tr(rest[3])}</p><div class="flow">${rest.slice(0,3).map(a=>`<span>${tr(a)}</span>`).join(`<i>${ar?'←':'→'}</i>`)}</div><div class="micro" dir="ltr">${tools}</div>`
 body+=['The problem|السؤال','My contribution|ما الذي عملتُ عليه؟','The decision|ما الذي يهمّ المستخدم؟'].map((h,j)=>`<h3>${ar&&j===2?['متى نبحث بالمعنى؟','ما الذي اختبرناه؟','كيف نقيس النجاح؟','كيف استفاد الفريق؟','ماذا يجرّب الطفل؟','كيف يراجع المسؤول النتيجة؟'][i]:tr(h)}</h3><p>${tr([need,build,outcome][j])}</p>`).join('')
-if(i===0)body+='<h3>'+tr('Inside the demo|كيف تعمل التجربة؟')+'</h3><p>'+tr('The demo counts shared words and breaks ties by tender ID. Hybrid mode adds a bonus for a hand-labelled match to the requested product and task. An exact ID takes priority. This small simulation runs in your browser. ConstructFlow uses embeddings for the semantic part.|تعدّ التجربة الكلمات المشتركة، وعند التساوي ترتّب النتائج برقم المناقصة. في البحث الهجين، نعطي أولوية إضافية لإعلان صنّفناه يدويًا على أنه يطابق المنتج ونوع العمل المطلوبين. ولرقم المناقصة المطابق الأولوية دائمًا. هذه محاكاة مبسطة، أما في تطبيق ConstructFlow فنقارن المعاني باستخدام التمثيلات العددية للنصوص.')+'</p>'
+if(i===0)body+='<h3 id="inside" tabindex="-1">'+tr('Inside the demo|كيف تعمل التجربة؟')+'</h3><p>'+tr('The demo counts shared words and breaks ties by tender ID. Hybrid mode adds a bonus for a hand-labelled match to the requested product and task. An exact ID takes priority. This small simulation runs in your browser. ConstructFlow uses embeddings for the semantic part.|تعدّ التجربة الكلمات المشتركة، وعند التساوي ترتّب النتائج برقم المناقصة. في البحث الهجين، نعطي أولوية إضافية لإعلان صنّفناه يدويًا على أنه يطابق المنتج ونوع العمل المطلوبين. ولرقم المناقصة المطابق الأولوية دائمًا. هذه محاكاة مبسطة، أما في تطبيق ConstructFlow فنقارن المعاني باستخدام التمثيلات العددية للنصوص.')+'</p>'
 if(i===0)body+='<section class="note"><h3>'+tr("How I’d evaluate a rollout|كيف نختبر جدوى البحث الهجين؟")+'</h3><p>'+tr("Ask estimators to label relevant tenders for past searches. Compare how many turn up in the first ten results and how long it takes to verify a match. Test reference numbers separately and monitor slow queries.|نطلب من فريق العطاءات تحديد المناقصات المناسبة لعيّنة من عمليات البحث السابقة. ثم نقيس نسبة ما ظهر منها في أول عشر نتائج، والوقت الذي استغرقه الفريق للتحقّق من كل فرصة. ونختبر البحث برقم المناقصة على حدة.")+'</p></section>'
 if(i===2)body+=`<section class="note"><h3>${tr("Try a routing policy|قارن بين طريقتين لإعداد الدرس")}</h3><p>${tr('Illustrative cost units for three steps. These are examples, not experimental results.|اختر طريقة لترى كيف تتغيّر تكلفة الدرس. الأرقام افتراضية لشرح الفكرة، والبحث ما زال جاريًا.')}</p><div class="tabs" id="trial"></div><div id="res" aria-live="polite"></div></section>`
 panel(tr(category),body)
+if(i===0){
+  $('.flow').nextElementSibling.after($('#search-demo').content.cloneNode(true))
+  all('#detail [data-t]').forEach(el=>el.textContent=tr(el.dataset.t))
+  $('#explain-link').onclick=e=>{e.preventDefault();$('#inside').focus({preventScroll:true});$('#inside').scrollIntoView({block:'center'})}
+  retrievalLab()
+}
 if(i===2)trial(0)
 }
 function trial(n){
@@ -51,7 +57,10 @@ tabs('#trial',['One model|نموذج واحد','Adaptive|نموذج لكل مه�
 const weights=n?[2,8,2]:[8,8,8]
 $('#res').innerHTML=weights.map((v,k)=>`<p>${tr(['Outline|إعداد خطة الدرس','Write the lesson|كتابة الدرس','Format|التنسيق'][k])} · ${fmt(v)}</p><progress aria-label="${k+1}" max="8" value="${v}"></progress>`).join('')+`<strong>${tr('Total cost|إجمالي التكلفة')} · ${fmt(weights.reduce((a,b)=>a+b,0))} ${tr('units|وحدة')}</strong><p>${tr('Would the lesson still pass a quality review? That’s what the study has to measure.|هل يحافظ الدرس على جودته إذا خفّضنا التكلفة؟ هذا ما نحاول قياسه.')}</p>`
 }
-function showStep(){tabs('#steps',steps.map(s=>s[0]),step,i=>{step=i;showStep()});$('#step').innerHTML=`<div class="step reveal"><h3>${tr(steps[step][1])}</h3><p>${tr(steps[step][2])}</p></div>`}
+function showStep(){
+  tabs('#steps',steps.map(s=>s[0]),step,i=>{step=i;showStep()})
+  $('#step').innerHTML=steps.map((s,i)=>`<div class="step" aria-hidden="${i!==step}"><h3>${tr(s[1])}</h3><p>${tr(s[2])}</p></div>`).join('')
+}
 
 
 function jacket(i){
@@ -72,23 +81,107 @@ $('#certs').innerHTML=certs.map(([short,issuer,name,url],i)=>{let link=typeof ur
 all('.cert[data-key]').forEach(b=>b.onclick=()=>{let [,issuer,name,k]=certs[b.dataset.key];panel(issuer,`<h3 id="dtitle" style="margin:0 0 18px">${ar?certNames[b.dataset.key]:name}</h3><img src="${proof[k]}" alt="${issuer} · ${name}">`)})
 $('#articles').innerHTML=articles.map(([title,url,date])=>`<a class="article" href="${url}" ${external}><time>${fmtDate(date)}</time><span lang="ar" dir="rtl">${title}</span>${arrow}</a>`).join('')
 $('#books').innerHTML=books.map(([name,bg,kind],i)=>`<div class="book"><div class="jacket" lang="ar" style="--b:${bg}"><strong>${name}</strong>${jacket(i)}<small>${i?'عبد العزيز عطوشي':'عبد العزيز السعودي'}</small></div><p>${tr(kind)}</p></div>`).join('')
-if(reset)reset()
+if(!$('.stations').children.length){
+  $('.stations').innerHTML=steps.map((s,i)=>`<li style="--i:${i}"><span class="micro"><b></b><span></span></span><strong></strong></li>`).join('')
+}
+all('.stations li').forEach((el,i)=>{
+  el.querySelector('b').textContent=fmt(0)+''+fmt(i+1)
+  el.querySelector('.micro span').textContent=tr(steps[i][0])
+  el.querySelector('strong').textContent=tr(steps[i][1])
+})
+motionControl()
 }
 function menu(show){$('#links').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',show);$('#menu').textContent=show?'×':'☰'}
 $('#menu').onclick=()=>menu(!$('#links').classList.contains("show"))
 $('#links').onclick=()=>menu(false)
-$('#lng').onclick=()=>{ar=!ar;menu(false);render();try{const u=new URL(location.href);u.searchParams.set('lang',ar?'ar':'en');if(u.hash==='#ar')u.hash='';history.replaceState(null,'',u)}catch{}}
+$('#lng').onclick=()=>changeView(switchLanguage)
 $('.close').onclick=()=>$('#dialog').close()
 $('#dialog').onclick=e=>{if(e.target===$('#dialog')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 $('#copy').onclick=async()=>{let adr=$('.email').textContent.trim();try{await navigator.clipboard.writeText(adr);$('#copy').textContent=tr('Copied ✓|تم النسخ ✓')}catch{let range=document.createRange();range.selectNodeContents($('.email'));let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('#copy').textContent=tr('Selected · Ctrl+C|اضغط Ctrl+C للنسخ')}setTimeout(()=>$('#copy').textContent=tr($('#copy').dataset.t),2800)}
 function setPhoto(e,url){e.onload=()=>{e.hidden=false;if(e.dataset.img==='award')$('#prize').setAttribute('hidden','')};e.onerror=()=>{e.hidden=true};e.src=url}
 all('[data-img]').forEach(e=>{const name=e.dataset.img;if(photos[name])setPhoto(e,photos[name]);else if(location.protocol==='file:'){let forms={desk:'1001293728.jpg',face:'1001199409.png',award:'1001189584.jpg'},src=forms[name];e.onload=()=>{e.hidden=false;if(name==='award')$('#prize').setAttribute('hidden','')};e.onerror=()=>{e.onerror=null;e.src=src.replace(/\.[a-z]+$/,'.webp')};e.src=src}})
-function scroll(){let y=window.scrollY;$('.track').style.width=Math.min(100,y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';all('nav a').forEach(a=>{let r=$(a.getAttribute('href')).getBoundingClientRect();a.classList.toggle('on',r.top<=130&&r.bottom>130)})}
+function scroll(){let y=window.scrollY;$('.track').style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';all('nav a').forEach(a=>{let r=$(a.getAttribute('href')).getBoundingClientRect();a.classList.toggle('on',r.top<=130&&r.bottom>130)})}
+const root=document.documentElement, dialog=$('#dialog'), pause=$('#pause')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=false, running
+const moving=()=>!paused&&!reduce.matches
+
+function motionControl(){
+  if(!moving()){
+    running?.skipTransition()
+    all('.waiting,.enter').forEach(el=>el.classList.remove('waiting','enter'))
+    document.getAnimations?.().filter(a=>a.playState==='running').forEach(a=>a.cancel())
+  }
+  root.classList.toggle('still',!moving())
+  pause.disabled=reduce.matches
+  pause.setAttribute('aria-label',moving()?tr('Pause animation|إيقاف الحركة'):tr('Play animation|تشغيل الحركة'))
+  pause.title=pause.getAttribute('aria-label')
+  pause.innerHTML=moving()?'<svg viewBox="0 0 18 18"><path d="M6 3v12M12 3v12" stroke="currentColor" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 3l10 6-10 6Z" fill="currentColor"/></svg>'
+}
+pause.onclick=()=>{paused=!paused;motionControl()}
+reduce.addEventListener('change',motionControl)
+
+function revealSections(){
+  if(!window.IntersectionObserver||!Element.prototype.getAnimations)return
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue
+      observer.unobserve(target)
+      target.classList.remove('waiting')
+      if(!moving())continue
+      target.classList.add('enter')
+      const once=target.getAnimations({subtree:true}).map(a=>a.finished)
+      Promise.allSettled(once).then(()=>target.classList.remove('enter'))
+    }
+  })
+  all('.unit,.band,footer,.shelf').forEach(el=>{
+    if(moving())el.classList.add('waiting')
+    observer.observe(el)
+  })
+}
+
+// Transfer one snapshot name from the pressed card to the top-layer dialog.
+function changeView(update,card){
+  if(!moving()||!document.startViewTransition||running)return update()
+  if(card){
+    const {left,top,width,height}=card.getBoundingClientRect()
+    card.style.viewTransitionName='project'
+    root.style.setProperty('--start-pos','translate('+left+'px,'+top+'px)')
+    running=document.startViewTransition(()=>{
+      card.style.viewTransitionName=''
+      update()
+      dialog.style.viewTransitionName='project'
+      const box=dialog.getBoundingClientRect()
+      root.style.setProperty('--start-scale','scale('+width/box.width+','+height/box.height+')')
+    })
+  }else{
+    running=document.startViewTransition(update)
+  }
+  running.finished.finally(()=>{
+    dialog.style.viewTransitionName=''
+    running=null
+  })
+}
+
+function switchLanguage(){
+  const anchor=all('.workflow,.unit,.band,.extra,.shelf,.award,footer').reverse()
+    .find(el=>el.getBoundingClientRect().top<=100)
+  const y=anchor?.getBoundingClientRect().top
+  ar=!ar
+  menu(false)
+  render()
+  if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'})
+  const u=new URL(location.href)
+  u.searchParams.set('lang',ar?'ar':'en')
+  if(u.hash==='#ar')u.hash=''
+  history.replaceState(null,'',u)
+}
+
+
 render()
-reset=retrievalLab();reset()
+revealSections()
 addEventListener('scroll',scroll,{passive:true});scroll()
-if('IntersectionObserver' in window){let io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('reveal');io.unobserve(x.target)}}));all('.heading,.shelf,.award').forEach(e=>io.observe(e))}
 
 // This small, fully local example models intent with hand-labelled topics.
 function retrievalLab() {
@@ -100,8 +193,6 @@ function retrievalLab() {
   const queries = ['Fire door supply|توريد أبواب الحريق','TN-104']
   let example = 0, hybrid = true
   const pick = $('#query'), radios = all('input[name=ranking]'), list = $('#ranking')
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const ribbon = setupRibbon(motion)
   const words = str=>str.toLowerCase().trim().split(/\s+/)
   function rank(useTopic) {
     const query = tr(queries[example])
@@ -118,7 +209,7 @@ function retrievalLab() {
     const rows = rank(hybrid)
     list.innerHTML = rows.map(({id,title},i)=>
       '<li data-key="'+id+'"><small>'+fmt(i+1)+'</small><span>'+title.replace('FD60','<bdi dir="ltr">FD60</bdi>')+'</span><bdi dir="ltr">'+id+'</bdi></li>').join('')
-    if(animate && !document.body.classList.contains('still') && !motion.matches && list.animate) {
+    if(animate && moving() && list.animate) {
       for(const li of list.children){
         const dy=boxes.get(li.dataset.key)-li.getBoundingClientRect().top
         if(dy) li.animate([{transform:'translateY('+dy+'px)',opacity:.45},{transform:'translateY(0)',opacity:1}],{duration:470,easing:'cubic-bezier(.22,.78,.22,1)'})
@@ -131,65 +222,10 @@ function retrievalLab() {
       : 'An inspection ranks first on matching words. The buyer needs a supplier.|تصدّر إعلان الفحص لتشابه الكلمات، مع أن المطلوب توريد الأبواب.'
     $('#explain').textContent = tr(note)
     $('#announce').textContent = tr('First result|النتيجة الأولى')+' — '+rows[0].title+' '+rows[0].id+'. '+tr(note)
-    ribbon(hybrid && !example)
   }
   pick.onchange=()=>{example=pick.selectedIndex;pick.dir=example?"ltr":ar?"rtl":"ltr";update(true)}
   radios.forEach((el,i)=>el.onchange=()=>{hybrid=i===1;update(true)})
-  return ()=>{
-    pick.options[0].textContent=tr(queries[0])
-    pick.selectedIndex=example
-    pick.dir=example?'ltr':ar?'rtl':'ltr'
-    radios[+hybrid].checked=true
-    update()
-  }
+  pick.options[0].textContent=tr(queries[0])
+  pick.dir=ar?"rtl":"ltr"
+  update()
 }
-
-function setupRibbon(motion){
-  const canvas=$('#weave'), g=canvas.getContext('2d'), pause=$('#pause')
-  let visible=true, active=!motion.matches, rich=true, raf=0, last=0, time=0, blend=1
-  const tau=2*Math.PI
-  function draw(){
-    if(!g)return
-    g.clearRect(0,0,600,134)
-    for(let j=0;j<62;j++){
-      const z=j/61, k=z-.5
-      g.beginPath()
-      for(let x=0;x<=600;x+=3){
-        const p=x/600, env=Math.sin(Math.PI*p)
-        const wave= Math.sin(2.55*tau*p+2.6*k+time)*31 + Math.cos(4.3*tau*p-2.3*k-time*.7)*9
-        const shift=38*k*Math.cos(tau*p*1.8-time*.46)
-        const y=67 + env*(wave*(.34+.66*blend)+shift) + k*(1-env)*58
-        if(x)g.lineTo(x,y);else g.moveTo(x,y)
-      }
-      g.lineWidth=j%15===0?1.55:.76
-      g.strokeStyle=j%15===0?'rgba(255,181,130,.92)':'rgba('+(112+Math.round(85*z))+',239,211,'+(.29+.45*z)+')'
-      g.stroke()
-    }
-  }
-  function tick(now){
-    if(!active||!visible||!g)return
-    if(now-last>=39){
-      time+=Math.min(75,now-last)*.0008
-      blend+=((rich?1:0)-blend)*.15
-      last=now;draw()
-    }
-    raf=requestAnimationFrame(tick)
-  }
-  function sync(){
-    cancelAnimationFrame(raf)
-    document.body.classList.toggle('still',!active)
-    pause.setAttribute('aria-label',active?tr('Pause animation|إيقاف الحركة'):tr('Play animation|تشغيل الحركة'))
-    pause.title=pause.getAttribute('aria-label')
-    pause.innerHTML=active?'<svg viewBox="0 0 18 18"><path d="M6 3v12M12 3v12" stroke="currentColor" stroke-width="2.6"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 3l10 6-10 6Z" fill="currentColor"/></svg>'
-    if(!active)blend=rich?1:0
-    draw()
-    if(active&&visible)raf=requestAnimationFrame(tick)
-  }
-  pause.onclick=()=>{active=!active;sync()}
-  motion.addEventListener('change',()=>{active=!motion.matches;sync()})
-  if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
-  if(g)g.setTransform(2,0,0,2,0,0)
-  return flag=>{rich=flag;sync()}
-}
-
-$('#explain-link').onclick=()=>openCase(0)
