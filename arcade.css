@@ -1,0 +1,114 @@
+/* Cartridge cabinet and playable simulations */
+#ac-open{position:absolute;right:5%;bottom:6%;display:flex;align-items:center;gap:1.45cqi;justify-content:center;background:#ffc16e;color:#1b1c34;font-size:clamp(13px,3.6cqi,21px);line-height:1.4;font-weight:750;border:3px solid #1b1c34;padding:1.2cqi 2.4cqi;min-height:36px;box-shadow:inset 0 3px #fff0ad,inset 0 -3px #dc783c,0 3px #17172c;transition:transform .18s steps(3)}
+#ac-open:before{position:absolute;content:"";inset:-6px}
+#ac-open:hover{transform:translateY(-3px);background:#ffdb90}
+#ac-open svg{width:clamp(22px,7cqi,44px)}
+#ac-open .ac-console{position:absolute;right:22cqi;bottom:3cqi;width:25cqi;clip-path:polygon(0 0,100% 0,100% 57%,69% 57%,69% 100%,0 100%)}
+#ac-open .ac-console svg{display:block;width:100%}
+.doors{z-index:3}
+[lang=en] #ac-open [lang=ar],[lang=ar] #ac-open [lang=en]{display:none}
+#arcade{--gold:#ffca7c;--slate:#242643;--border:#434765;--accent:#75dfc6;width:min(94%,700px);max-width:94%;background:#181a32;color:#fff2cf;border:3px solid #101127;border-radius:15px;box-shadow:0 20px 80px #07052080;scrollbar-color:#696885 var(--slate)}
+#arcade::backdrop{background:#101225bc;backdrop-filter:blur(6px)}
+#arcade :is(button,h2):focus-visible,#ac-open:focus-visible{outline:3px solid #ffca7c;outline-offset:3px}
+#arcade h2:focus{outline:none}
+.ac-top,.ac-brand,.ac-bottom{display:flex;align-items:center;gap:10px}
+.ac-top{padding:8px 16px;background:var(--slate);border-bottom:2px solid #39415e;position:sticky;top:0;z-index:1}
+.ac-top button{display:grid;place-items:center;border-radius:7px;width:40px;height:40px;background:#353956;font:26px/1 Arial}
+.ac-top button:disabled{opacity:.5;cursor:default}
+.ac-top button:hover{background:#515576}
+#ac-motion svg{width:18px;height:18px}
+.ac-brand{margin-inline-end:auto;letter-spacing:2px;font:bold 15px Consolas,monospace;color:var(--gold)}
+.ac-brand svg{width:36px}
+.ac-body{padding:20px clamp(14px,3vw,28px) 24px}
+#arcade h2{font:700 clamp(22px,4.5vw,30px)/1.4 "Segoe UI",Arial,sans-serif;color:#fff5d9;letter-spacing:0;margin:0}
+#arcade .ac-info,.ac-bottom small{color:#c2cbe6;font-size:14px;margin:4px 0 0;line-height:1.55}
+.ac-rack{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac-rack button{background:#232743;border:2px solid var(--border);border-radius:9px;box-shadow:0 4px #0f112a;position:relative;text-align:center;padding:21px 4px 13px;color:var(--tint);transition:transform .15s steps(3)}
+.ac-rack button:hover,.ac-rack button:focus-visible{border-color:var(--tint);background:#303451}
+.ac-rack small{position:absolute;inset-inline-start:9px;top:6px;font:13px Consolas,monospace}
+.ac-rack svg{display:block;width:min(73%,128px);margin:5px auto 9px;transition:transform .18s steps(4)}
+.ac-rack button:hover svg{transform:rotate(-5deg)}
+.ac-rack strong{display:block;font-size:17px;line-height:1.5}
+.ac-stage{overflow:hidden;border:3px solid #0d1028;margin-top:13px;border-radius:7px;background:#11162f;direction:ltr}
+.ac-stage svg{width:100%;display:block}
+[dir=rtl] .ac-stage svg{transform:scaleX(-1)}
+[dir=rtl] .ac-roles{direction:rtl}
+.ac-roles{display:grid;grid-template-columns:repeat(3,13%) 22% repeat(3,13%);padding:10px 0;background:#20233f}
+.ac-roles span:nth-child(4){grid-column:5}
+.ac-roles span{text-align:center;font:600 13px/1.6 "Segoe UI",Arial,sans-serif;color:#abb6d1}
+.ac-roles .on{color:var(--tint)}
+.ac-roles .on:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;margin-inline-end:5px;vertical-align:middle}
+.ac-text{margin:16px 0;line-height:1.5}
+#arcade .ac-text p{font-size:17px;color:#f0effa;margin:4px 0 0;line-height:1.55}
+.ac-text strong{font-size:19px;color:#8eead2}
+.ac-text .ac-held{color:var(--gold)}
+.ac-options{display:flex;gap:10px}
+.ac-options button{flex:1;text-align:center;line-height:1.4;min-height:48px;background:#323652;color:#fff6d9;border:2px solid #626683;border-radius:8px;font-size:16px;font-weight:650;padding:9px 8px}
+.ac-options button:first-child{background:var(--accent);border-color:var(--accent);color:#121832}
+.ac-options button:hover{box-shadow:inset 0 0 0 2px #fff7ca}
+.ac-bottom{margin-top:14px;justify-content:space-between;border-top:1px solid var(--border);padding-top:7px}
+.ac-bottom button{min-height:44px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){
+ .ac-top{padding:4px 10px;gap:5px}
+ .ac-body{padding:13px 11px 10px}
+ .ac-rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 6px}
+ .ac-rack button{padding:13px 3px 6px}
+ .ac-rack svg{width:clamp(68px,20vw,90px);margin:5px auto}
+ .ac-rack strong,.ac-options button{font-size:14px}
+ .ac-roles span{font-size:11px}
+ .ac-roles .on:before{display:block;margin:0 auto 2px;width:10px;height:3px}
+ .ac-roles span:not(.on){padding-top:5px}
+ .ac-options{gap:6px}
+ .ac-options button{padding:9px 4px}
+ #arcade .ac-text p{font-size:16px}
+ .ac-bottom{padding-top:2px;margin-top:10px}
+}
+@media(max-width:610px){
+ .ac-roles{grid-template-columns:repeat(3,1fr);row-gap:5px;padding:5px 0}
+ .ac-roles span:nth-child(4){grid-column:auto}
+ .ac-roles span{font-size:12px}
+}
+@media(max-width:380px){
+ #ac-open{right:4%;bottom:5%;padding-inline:6px}
+ #ac-open .ac-console{bottom:4.8cqi;right:23cqi}
+ .ac-options{flex-direction:column}
+ .ac-options button{min-height:44px}
+}
+@keyframes ac-rise{from{transform:translateY(13px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ac-slot{0%{transform:translateY(-35px);opacity:0}30%{opacity:1}80%{transform:translateY(2px)}100%{transform:none}}
+@keyframes ac-work{0%,100%{transform:none}20%,65%{transform:translateY(-6px)}40%,80%{transform:translateY(-2px)}}
+@keyframes ac-pulse{0%{opacity:0}20%,85%{opacity:1}100%{opacity:0;transform:translateX(var(--travel))}}
+@keyframes ac-gate{from{transform:translateY(-19px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ac-pounce{0%{transform:translate(-29px,26px)}45%{transform:translate(-15px,-14px)}80%{transform:translateY(3px)}100%{transform:none}}
+@keyframes ac-paper{0%{transform:translate(30px,14px);opacity:0}55%{transform:translate(0,-5px);opacity:1}100%{transform:none}}
+@keyframes ac-takeoff{from{transform:translate(-28px,31px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ac-stamp{0%{transform:translateY(-30px);opacity:0}22%{opacity:1}48%{transform:translateY(0)}60%{transform:translateY(-2px)}65%{transform:none}100%{transform:translateY(-24px);opacity:0}}
+@keyframes ac-reveal{from{opacity:0}to{opacity:1}}
+@keyframes ac-activate{0%{transform:scale(.7);opacity:.4}50%{transform:scale(1.18)}100%{transform:none;opacity:1}}
+.ac-stamp{opacity:0}
+.ac-roles .on{transform-origin:center}
+.ac-stage .asleep{opacity:.54}
+.still #ac-open:hover,.still .ac-rack button:hover svg{transform:none}
+@media(prefers-reduced-motion:reduce){#ac-open:hover,.ac-rack button:hover svg{transform:none}}
+.wire{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .playing #ac-open{animation:ac-rise calc(.35s / var(--rate,1)) steps(6) calc(2.45s / var(--rate,1)) backwards}
+ html:not(.still) #arcade{
+  --tick:calc(1s / var(--rate,1));
+  .ac-rack button{animation:ac-rise calc(.3 * var(--tick)) steps(6) calc(.055 * var(--order) * var(--tick)) backwards}
+  .wire,.ac-worker{--at:calc((.52 + var(--delay) * .48) * var(--tick))}
+  .wire{animation:ac-pulse calc(.5 * var(--tick)) steps(15) var(--at) both}
+  .ac-roles .on{animation:ac-activate calc(.68 * var(--tick)) steps(6) calc((.74 + var(--delay) * .48) * var(--tick)) backwards}
+  .ac-stamp{animation:ac-stamp calc(.86 * var(--tick)) steps(10) calc(.15 * var(--tick)) both}
+  .ac-seal{animation:ac-reveal calc(.1 * var(--tick)) steps(1) calc(.53 * var(--tick)) backwards}
+  .ac-worker{animation:ac-work calc(.85 * var(--tick)) steps(6) calc(var(--at) + .22 * var(--tick)) backwards}
+  .insert{animation:ac-slot calc(.54 * var(--tick)) steps(9) backwards}
+  .completed .insert{animation:none}
+  .ac-gate{animation:ac-gate calc(.35 * var(--tick)) steps(7) calc(2.05 * var(--tick)) backwards}
+  .ac-cat{animation:ac-pounce calc(.7 * var(--tick)) steps(7) backwards}
+  .ac-file{animation:ac-paper calc(.86 * var(--tick)) steps(9) calc(.45 * var(--tick)) backwards}
+  .ac-mark{animation:ac-rise calc(.28 * var(--tick)) steps(5) calc(.5 * var(--tick)) backwards}
+  .ac-launch{animation:ac-takeoff calc(.7 * var(--tick)) steps(12) calc(1.3 * var(--tick)) backwards}
+ }
+}
+@media print{#ac-open,#arcade{display:none}}
